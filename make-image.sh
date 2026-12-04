@@ -33,7 +33,7 @@ docker run --rm --platform linux/amd64 -e DEBUG="$DEBUG" -v "$PWD/out":/out -v "
   printf "DEFAULT fez\nPROMPT 0\nTIMEOUT 1\nLABEL fez\n  KERNEL $KERNEL\n  APPEND quiet loglevel=3 ${DEBUG:+console=ttyS0}\n" > /tmp/syslinux.cfg
   mcopy -i $IMG@@$OFF /tmp/syslinux.cfg ::/syslinux.cfg
   mcopy -i $IMG@@$OFF /SOURCE.txt ::/SOURCE.txt                 # where the source code of this image is (the GPL asks us to say)
-  mcopy -i $IMG@@$OFF /usr/lib/syslinux/modules/bildlinux.c32 ::/ldlinux.c32
+  mcopy -i $IMG@@$OFF /usr/lib/syslinux/modules/bios/ldlinux.c32 ::/ldlinux.c32
   syslinux --offset $OFF --install $IMG
   mdir -i $IMG@@$OFF ::/
 '

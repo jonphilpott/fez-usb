@@ -24,6 +24,6 @@ FEZ_TAG=$TAG ./build.sh > dist-build.log 2>&1
 mkdir -p dist; cp out/fez.img dist/FEZ-usb-v$V.img
 (cd dist && rm -f FEZ-usb-v$V.zip && zip -q FEZ-usb-v$V.zip FEZ-usb-v$V.img) && rm dist/FEZ-usb-v$V.img
 FILES=dist/FEZ-usb-v$V.zip
-[ -z "$WANT_SRC" ] || { ./legal.sh > /dev/null; cp out/FEZ-usb-source.tar.gz dist/FEZ-usb-source-v$V.tar.gz; FILES="$FILES dist/FEZ-usb-source-v$V.tar.gz"; }
+[ -z "$WANT_SRC" ] || { FEZ_TAG=$TAG ./legal.sh > /dev/null; cp out/FEZ-usb-source.tar.gz dist/FEZ-usb-source-v$V.tar.gz; FILES="$FILES dist/FEZ-usb-source-v$V.tar.gz"; }
 git tag "$TAG"; git push -q origin main "$TAG"
 gh release create "$TAG" --title "FEZ USB image $V" --notes "Live USB image built from FEZ $TAG: https://github.com/jonphilpott/fez/releases/tag/$TAG" $FILES

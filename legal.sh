@@ -1,6 +1,6 @@
 #!/bin/bash
 # Makes out/FEZ-usb-source.tar.gz: the source code behind the USB image, which the GPL and other licences oblige us to offer
-# with it (about 350 MB). tools/release.sh runs this and attaches the file to the release.
+# with it (about 350 MB). release.sh runs this and attaches the file to the release.
 #   legal.sh            (run build.sh first: this collects what that build used)
 # It holds:
 #   legal-info/       Buildroot's own collection: the source archive of every package in the image (sources/), each licence text
@@ -16,7 +16,7 @@ OUT=out; STAGE=$OUT/source-stage
 rm -rf $STAGE && mkdir -p $STAGE
 docker build -q -t fez-os-build . > /dev/null
 echo "collecting the licence information (Buildroot's legal-info)"
-build.sh legal-info > /dev/null
+./build.sh legal-info > /dev/null
 # The two folders come out of the build volume as one tar stream. legal-info's own README says the Buildroot scripts are not saved
 # by it, so they are added here, without Buildroot's download cache (dl/), which legal-info/sources already covers.
 docker run --rm -v fez-os-build:/build fez-os-build sh -c "cd /build && tar -cf - \
