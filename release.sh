@@ -1,8 +1,8 @@
 #!/bin/bash
 # Builds the image from the latest FEZ release and publishes it, with the source archive when the system part changed.
 #   ./release.sh [--source] [--dry-run]     the version is FEZ's: the image is named FEZ-usb-vX.Y.Z
-# The source archive (legal.sh, 350 MB) is attached only when something besides SOURCE.txt and README.md changed since the last
-# release that has one; --source forces it. SOURCE.txt on the image says to take the newest release that holds the archive.
+# The source archive (legal.sh, 350 MB) is attached only when something that goes into the image or its sources changed since the last
+# release that has one (documentation, release.sh, the QEMU test files and .gitignore do not count); --source forces it. SOURCE.txt on the image says to take the newest release that holds the archive.
 set -e -o pipefail
 cd "$(dirname "$0")"
 FORCE=; DRY=
@@ -16,7 +16,7 @@ for t in $(git tag --list 'v*' --sort=-v:refname); do
   gh release view "$t" --json assets -q '.assets[].name' 2> /dev/null | grep -q '^FEZ-usb-source-' && { SRC_TAG=$t; break; }
 done
 WANT_SRC=1
-[ -z "$FORCE" ] && [ -n "$SRC_TAG" ] && git diff --quiet "$SRC_TAG" HEAD -- . ':!SOURCE.txt' ':!README.md' && WANT_SRC=
+[ -z "$FORCE" ] && [ -n "$SRC_TAG" ] && git diff --quiet "$SRC_TAG" HEAD -- . ':!SOURCE.txt' ':!README.md' ':!release.sh' ':!run-qemu.sh' ':!Dockerfile.qemu' ':!.gitignore' && WANT_SRC=
 echo "source archive: ${WANT_SRC:-not needed (unchanged since $SRC_TAG)}"
 [ -z "$DRY" ] || exit 0
 FEZ_TAG=$TAG ./build.sh > dist-build.log 2>&1
